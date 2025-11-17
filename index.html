@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Ruminant Viral Diseases II — Infographic</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { font-family: 'Inter', sans-serif; background:#f6f9fc; }
+  .card { transition:0.25s; cursor:pointer; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 12px 24px rgba(0,0,0,0.1); }
+  .details { overflow:hidden; max-height:0; visibility:hidden; transition:0.35s; }
+</style>
+</head>
+<body class="p-6 sm:p-10">
+<div class="max-w-5xl mx-auto">
+<header class="text-center bg-white p-6 rounded-2xl shadow mb-10">
+  <h1 class="text-3xl font-bold text-gray-800">Small Ruminant Viral Diseases II</h1>
+  <p class="text-gray-600 mt-2">CAE • Visna‑Maedi / OPP • Ovine Pulmonary Adenomatosis</p>
+</header>
+
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+<!-- CAE -->
+<article class="card bg-white rounded-2xl overflow-hidden">
+ <div class="p-5 bg-sky-100 flex justify-between items-center" onclick="toggle('cae')">
+   <h2 class="text-xl font-semibold text-sky-800">Caprine Arthritis‑Encephalitis (CAE)</h2>
+   <i id="icon-cae" data-lucide="chevrons-down" class="w-6 h-6 text-sky-700"></i>
+ </div>
+ <div id="cae" class="details bg-gray-50 p-5 text-gray-700">
+   <ul class="list-disc list-inside space-y-2 text-sm">
+     <li><strong>Agent:</strong> Lentivirus (Retroviridae).</li>
+     <li><strong>Key syndromes:</strong> Encephalomyelitis in kids; chronic arthritis in adults.</li>
+     <li><strong>Transmission:</strong> Colostrum/milk (main), contact with secretions.</li>
+     <li><strong>Pathology:</strong> Lymphoproliferative infiltrates; demyelination; proliferative synovitis.</li>
+     <li><strong>Clinical signs:</strong> Paralysis, swollen joints, hard udder, interstitial pneumonia.</li>
+     <li><strong>Diagnosis:</strong> ELISA, AGID, PCR.</li>
+     <li><strong>Control:</strong> Remove kids at birth; feed clean milk; herd testing.</li>
+   </ul>
+ </div>
+</article>
+
+<!-- Visna-Maedi / OPP -->
+<article class="card bg-white rounded-2xl overflow-hidden">
+ <div class="p-5 bg-amber-100 flex justify-between items-center" onclick="toggle('opp')">
+   <h2 class="text-xl font-semibold text-amber-800">Visna‑Maedi / OPP</h2>
+   <i id="icon-opp" data-lucide="chevrons-down" class="w-6 h-6 text-amber-700"></i>
+ </div>
+ <div id="opp" class="details bg-gray-50 p-5 text-gray-700">
+   <ul class="list-disc list-inside space-y-2 text-sm">
+     <li><strong>Agent:</strong> Lentivirus related to CAE.</li>
+     <li><strong>Forms:</strong> Visna (neurologic) and Maedi (progressive pneumonia).</li>
+     <li><strong>Transmission:</strong> Milk/colostrum, respiratory contact, iatrogenic.</li>
+     <li><strong>Clinical signs:</strong> Wasting, dyspnea, flared nostrils, neurologic deficits.</li>
+     <li><strong>Pathology:</strong> CNS demyelination; interstitial pneumonia.</li>
+     <li><strong>Diagnosis:</strong> ELISA, AGID, WB, PCR.</li>
+     <li><strong>Control:</strong> Remove lambs at birth; hygiene; segregation.</li>
+   </ul>
+ </div>
+</article>
+
+<!-- OPA -->
+<article class="card bg-white rounded-2xl overflow-hidden">
+ <div class="p-5 bg-teal-100 flex justify-between items-center" onclick="toggle('opa')">
+   <h2 class="text-xl font-semibold text-teal-800">Ovine Pulmonary Adenomatosis (OPA)</h2>
+   <i id="icon-opa" data-lucide="chevrons-down" class="w-6 h-6 text-teal-700"></i>
+ </div>
+ <div id="opa" class="details bg-gray-50 p-5 text-gray-700">
+   <ul class="list-disc list-inside space-y-2 text-sm">
+     <li><strong>Agent:</strong> Jaagsiekte sheep retrovirus.</li>
+     <li><strong>Pathogenesis:</strong> Infects pneumocytes → adenomas/adenocarcinomas.</li>
+     <li><strong>Clinical signs:</strong> Dyspnea, weight loss, spasmodic cough, nasal discharge.</li>
+     <li><strong>Transmission:</strong> Aerosols; possibly milk/colostrum.</li>
+     <li><strong>Diagnosis:</strong> PCR (no antibodies formed).</li>
+     <li><strong>Control:</strong> Biosecurity; remove clinically affected animals.</li>
+   </ul>
+ </div>
+</article>
+
+</section>
+
+<script>
+lucide.createIcons();
+function toggle(id){
+  const el=document.getElementById(id);
+  const icon=document.getElementById("icon-"+id);
+  const closed=el.style.maxHeight==="0px" || el.style.maxHeight==="";
+  if(closed){
+    el.style.maxHeight="600px";
+    el.style.visibility="visible";
+    icon.style.transform="rotate(180deg)";
+  } else {
+    el.style.maxHeight="0px";
+    el.style.visibility="hidden";
+    icon.style.transform="rotate(0deg)";
+  }
+}
+</script>
+
+</body>
+</html>
